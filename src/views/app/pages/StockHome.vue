@@ -48,6 +48,8 @@
       @commit-edit="refresh"
       @reorder="reorderStocks"
     />
+
+    <stock-trend-dialog :visible.sync="trendVisible" :stock="trendStock" />
   </app-page>
 </template>
 
@@ -55,10 +57,11 @@
 import AppPage from '../components/AppPage.vue';
 import DailyIncomeChart from '../components/DailyIncomeChart.vue';
 import HoldingList from '../components/HoldingList.vue';
+import StockTrendDialog from '../components/StockTrendDialog.vue';
 import { INDEX_FALLBACK, fetchMarketIndices, fetchStockDailyReturns, fetchStocks, isTradingTime, loadSettings, saveStockList, searchSecurities, signedAmount, signedPercent } from '../services/portfolio';
 
 export default {
-  components: { AppPage, DailyIncomeChart, HoldingList },
+  components: { AppPage, DailyIncomeChart, HoldingList, StockTrendDialog },
   data() {
     return {
       editing: false,
@@ -74,6 +77,8 @@ export default {
       latestTradeTime: '',
       copyIncomeRate: true,
       refreshTimer: null,
+      trendVisible: false,
+      trendStock: null,
     };
   },
   computed: {
@@ -175,7 +180,8 @@ export default {
       await saveStockList(this.stockList);
     },
     openStock(item) {
-      this.$router.push(`/app/stock/detail/${item.code}`);
+      this.trendStock = item;
+      this.trendVisible = true;
     },
     openIndex(item) {
       if (!item.fallback) this.$router.push(`/app/market/index/${item.f13}.${item.f12}`);

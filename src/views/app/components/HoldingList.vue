@@ -40,7 +40,7 @@
             </td>
           </tr>
           <tr v-for="item in items" :key="item.code" class="holding-row">
-            <td class="holding-table__name">
+            <td class="holding-table__name" @click.stop="!editing && $emit('open', item)">
               <strong>{{ item.name }}</strong>
               <span>{{ item.code }} <em>持有</em></span>
             </td>
